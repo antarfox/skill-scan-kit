@@ -1,0 +1,134 @@
+/* Utility Design System · foundations v0.1 */
+@font-face { font-family: "Ki Local"; src: local("Ki Light"), local("Ki-Light"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face {
+  font-family: "Plex Symbols";
+  src: url("fonts/IBMPlexMono-Light.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+002B, U+002F, U+003C-003E, U+005C, U+007C, U+00D7, U+2039-203A, U+2190-2199, U+21BA-21BB, U+2713;
+  ascent-override: 85%;
+  descent-override: 15%;
+  line-gap-override: 14%;
+}
+:root {
+  color-scheme: light;
+  --font-ui: "Plex Symbols", "Ki Local", "Ki Light", "Ki", "SFMono-Regular", "Cascadia Code", "Liberation Mono", Menlo, Consolas, monospace;
+  --u-font: var(--font-ui);
+  --u-canvas: #ffffff;
+  --u-surface: #ffffff;
+  --u-panel: #f1f0ee;
+  --u-field: #ffffff;
+  --u-ink: #151515;
+  --u-muted: #575652;
+  --u-subtle: #74726e;
+  --u-line: #aaa8a4;
+  --u-rule: #575652;
+  --u-accent: #e65e50;
+  --u-accent-ink: #a93930;
+  --u-accent-soft: #f9e4df;
+  --u-active: #383838;
+  --u-positive: #375746;
+  --u-positive-soft: #e4ece4;
+  --u-warning: #8b5628;
+  --u-warning-soft: #f4e8d5;
+  --u-danger: #9b302b;
+  --u-radius: 0;
+  --u-border: 1px;
+  /* Fluid spacing calibrated at 375 and 1440 CSS px (16 px default root).
+     Preferred = intercept in rem + slope in vw; micro spacing is fixed. */
+  --u-sp-2: 0.125rem;
+  --u-sp-3: 0.1875rem;
+  --u-sp-4: 0.25rem;
+  --u-sp-5: 0.3125rem;
+  --u-sp-6: 0.375rem;
+  --u-sp-8: 0.5rem;
+  --u-sp-10: 0.625rem;
+  --u-sp-12: 0.75rem;
+  --u-sp-14: 0.875rem;
+  --u-sp-16: clamp(0.75rem, 0.661972rem + 0.375587vw, 1rem);
+  --u-sp-18: clamp(0.875rem, 0.786972rem + 0.375587vw, 1.125rem);
+  --u-sp-20: clamp(1rem, 0.911972rem + 0.375587vw, 1.25rem);
+  --u-sp-22: clamp(1rem, 0.867958rem + 0.56338vw, 1.375rem);
+  --u-sp-24: clamp(1rem, 0.823944rem + 0.751174vw, 1.5rem);
+  --u-sp-28: clamp(1.125rem, 0.90493rem + 0.938967vw, 1.75rem);
+  --u-sp-32: clamp(1.25rem, 0.985915rem + 1.126761vw, 2rem);
+  --u-sp-36: clamp(1.375rem, 1.066901rem + 1.314554vw, 2.25rem);
+  --u-sp-40: clamp(1.5rem, 1.147887rem + 1.502347vw, 2.5rem);
+  --u-sp-48: clamp(2rem, 1.647887rem + 1.502347vw, 3rem);
+  --u-sp-56: clamp(2.25rem, 1.809859rem + 1.877934vw, 3.5rem);
+  --u-sp-64: clamp(2.5rem, 1.971831rem + 2.253521vw, 4rem);
+  --u-sp-80: clamp(3rem, 2.295775rem + 3.004695vw, 5rem);
+  --u-space-1: var(--u-sp-4);
+  --u-space-2: var(--u-sp-8);
+  --u-space-3: var(--u-sp-12);
+  --u-space-4: var(--u-sp-16);
+  --u-space-5: var(--u-sp-24);
+  --u-space-6: var(--u-sp-32);
+  --u-space-7: var(--u-sp-48);
+  --u-space-8: var(--u-sp-64);
+  /* Page inset is independent of interior card spacing. */
+  --b-catalog-inset: clamp(0.5rem, 0.059859rem + 1.877934vw, 1.75rem);
+  --b-workspace-inset: clamp(0.25rem, 0.139965rem + 0.469484vw, 0.5625rem);
+  --b-card-inset: var(--u-sp-24);
+  --b-card-content-gap: var(--u-sp-16);
+  --b-landing-card-inset: var(--b-card-inset);
+  --b-workspace-card-inset: var(--b-card-inset);
+  --u-header-inset: var(--b-workspace-card-inset);
+  --u-header-block-inset: var(--u-sp-10);
+  --u-brand-mark-size: clamp(1.75rem, 1.683979rem + 0.28169vw, 1.9375rem);
+  --u-text-brand: clamp(0.9375rem, 0.871479rem + 0.28169vw, 1.125rem);
+  --b-landing-inset: clamp(0.3125rem, 0.202465rem + 0.469484vw, 0.625rem);
+  --u-max-layout: 76.25rem;
+  --u-max-workspace: var(--u-max-layout);
+  --b-max-workspace: calc(var(--u-max-layout) + 2 * var(--b-workspace-inset));
+  --u-max-landing: var(--u-max-layout);
+  --u-control-height-small: 2.25rem;
+  --u-control-height-large: 3rem;
+  --u-text-hero: clamp(2.5rem, 1.839789rem + 2.816901vw, 4.375rem);
+  --u-text-section: clamp(1.625rem, 1.316901rem + 1.314554vw, 2.5rem);
+  --u-text-privacy: clamp(2rem, 1.647887rem + 1.502347vw, 3rem);
+  --u-text-workspace-display: clamp(1.75rem, 1.353873rem + 1.690141vw, 2.875rem);
+  --u-text-workspace-heading: clamp(1.5rem, 1.191901rem + 1.314554vw, 2.375rem);
+  --u-text-feature: clamp(1.375rem, 1.330986rem + 0.187793vw, 1.5rem);
+  --u-text-xs: .6875rem;
+  --u-text-sm: .8125rem;
+  --u-text-md: 1rem;
+  --u-text-lg: 1.125rem;
+  --u-text-xl: 1.5rem;
+  --u-text-display: clamp(1.875rem, 1.302817rem + 2.441315vw, 3.5rem);
+  --u-leading: 1.5;
+  --u-control-height: 2.75rem;
+  --u-control-pad-block: var(--u-sp-10);
+  --u-optical-offset: .5px;
+  --u-large-optical-offset: 1px;
+  --u-small-optical-offset: -.5px;
+  --u-install-label-offset: 1px;
+  --u-embedded-field-color: transparent;
+  --u-workspace-columns: minmax(0,1.8fr) minmax(21.5625rem,1fr);
+  --u-focus: 2px solid var(--u-accent-ink);
+  --u-motion: 140ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --u-motion: 0ms; }
+}
+
+/* Approved Bento visual language. Legacy grid remains available for comparison. */
+.theme-bento {
+  --u-canvas: #e6e6e4;
+  --u-panel: #f2f2f0;
+  --u-surface: #ffffff;
+  --u-field: #f8f8f7;
+  --u-line: #d4d3d0;
+  --u-rule: #8c8b88;
+  --u-radius: .625rem;
+  --b-card-radius: clamp(1rem, 0.823944rem + 0.751174vw, 1.5rem);
+  --b-gap: var(--u-sp-5);
+}
+
+
+@media (max-width:68.75rem) { :root { --u-workspace-columns:minmax(0,1fr) 21.25rem; } }
+@media (max-width:47.5rem) { :root { --u-workspace-columns:minmax(0,1fr); } }
+
+/* Marketing pages need more reading space; workspaces use the compact default density. */
+.theme-bento.u-marketing-layout { --b-card-inset:clamp(1rem, 0.559859rem + 1.877934vw, 2.25rem); --b-landing-card-inset:var(--b-card-inset); }
