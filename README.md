@@ -6,6 +6,12 @@ A practical, read-only review kit for deciding whether a third-party AI agent sk
 
 A skill can be harmless and still be a bad install: its trigger may overlap another skill, its instructions may change remotely, or it may add complexity without improving results. Skill Scan records both **security risk** and **adoption value** before anything is activated.
 
+![Illustrative Skill Scan review of a synthetic local helper](docs/preview.png)
+
+*Example report based on the included synthetic fixture. It is not a scan of a real third-party project or a security certification.*
+
+[Project page](https://antarfox.github.io/skill-scan-kit/)
+
 ## What you get
 
 - An [agent skill](skills/skill-scan/SKILL.md) for a repeatable pre-install review.
