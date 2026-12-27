@@ -1,0 +1,26 @@
+# Local review targets and outputs are intentionally excluded.
+/targets/
+/reports/
+/private/
+/tmp/
+.DS_Store
+.env
+.env.*
+*.log
+*.pem
+*.key
+.venv/
+__pycache__/
+node_modules/
+
+# Exclude local credentials, agent state and private test material.
+*.p12
+*.pfx
+.npmrc
+.claude/
+.codex/
+.agents/
+.cache/
+private/
+reports/
+targets/
